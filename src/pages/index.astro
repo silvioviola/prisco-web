@@ -8,7 +8,8 @@ import { ordenarAutos, disponibles, autoTitulo, autoCover } from '../lib/autos';
 
 const todos = ordenarAutos(disponibles(await getCollection('autos')));
 const vitrina = todos.slice(0, 6);
-const hero = todos.find((a) => a.data.destacado) ?? todos[0];
+const candidatosHero = todos.filter((a) => a.data.estado === 'Disponible');
+const hero = candidatosHero.find((a) => a.data.destacado) ?? candidatosHero[0];
 const marcas = [...new Set(todos.map((a) => a.data.marca))].sort();
 const cnt0km = todos.filter((a) => a.data.segmento === '0km').length;
 const cntUsados = todos.filter((a) => a.data.segmento === 'Usado').length;
